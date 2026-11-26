@@ -1,0 +1,42 @@
+@startuml
+skinparam classAttributeIconSize 0
+title Сериализация и десериализация
+
+class Serialization {
+  + save(file, Array): bool
+  + load(file, Array): bool
+  + save(file, ForwardList): bool
+  + load(file, ForwardList): bool
+  + save(file, DoublyList): bool
+  + load(file, DoublyList): bool
+  + save(file, Queue): bool
+  + load(file, Queue): bool
+  + save(file, Stack): bool
+  + load(file, Stack): bool
+  + save(file, HashTable): bool
+  + load(file, HashTable): bool
+  + save(file, AVLTree): bool
+  + load(file, AVLTree): bool
+  + save(file, StringSet): bool
+  + load(file, StringSet): bool
+}
+
+class Array
+class ForwardList
+class DoublyList
+class Queue
+class Stack
+class HashTable
+class AVLTree
+class StringSet
+
+Serialization ..> Array
+Serialization ..> ForwardList
+Serialization ..> DoublyList
+Serialization ..> Queue
+Serialization ..> Stack
+Serialization ..> HashTable
+Serialization ..> AVLTree
+Serialization ..> StringSet
+
+@enduml

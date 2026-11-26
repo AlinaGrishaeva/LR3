@@ -1,0 +1,100 @@
+@startuml
+skinparam classAttributeIconSize 0
+title Линейные структуры данных
+
+class Array {
+  - items: string*
+  - count: int
+  - capacity: int
+  - grow(): void
+  + push(value: string): void
+  + insert(index: int, value: string): bool
+  + remove(index: int): bool
+  + get(index: int, value: string): bool
+  + set(index: int, value: string): bool
+  + length(): int
+  + print(out: ostream): void
+  + toArray(): Buffer<string>
+  + clear(): void
+}
+
+class ForwardList {
+  - head: Node*
+  + pushHead(value: string): void
+  + pushTail(value: string): void
+  + insertBefore(target: string, value: string): bool
+  + insertAfter(target: string, value: string): bool
+  + delHead(): bool
+  + delTail(): bool
+  + delBefore(target: string): bool
+  + delAfter(target: string): bool
+  + remove(value: string): bool
+  + find(value: string): bool
+  + getHead(value: string): bool
+  + getTail(value: string): bool
+  + print(out: ostream): void
+  + toArray(): Buffer<string>
+  + clear(): void
+}
+
+class DoublyList {
+  - head: Node*
+  - tail: Node*
+  - findNode(value: string): Node*
+  - eraseNode(p: Node*): void
+  + pushHead(value: string): void
+  + pushTail(value: string): void
+  + insertBefore(target: string, value: string): bool
+  + insertAfter(target: string, value: string): bool
+  + delHead(): bool
+  + delTail(): bool
+  + delBefore(target: string): bool
+  + delAfter(target: string): bool
+  + remove(value: string): bool
+  + find(value: string): bool
+  + getHead(value: string): bool
+  + getTail(value: string): bool
+  + print(out: ostream): void
+  + printReverse(out: ostream): void
+  + toArray(): Buffer<string>
+  + clear(): void
+}
+
+class Queue {
+  - head: Node*
+  - tail: Node*
+  + push(value: string): void
+  + pop(value: string): bool
+  + get(value: string): bool
+  + print(out: ostream): void
+  + toArray(): Buffer<string>
+  + clear(): void
+}
+
+class Stack {
+  - top: Node*
+  + push(value: string): void
+  + pop(value: string): bool
+  + get(value: string): bool
+  + print(out: ostream): void
+  + toArray(): Buffer<string>
+  + clear(): void
+}
+
+class "Buffer<T>" as Buffer {
+  - items: T*
+  - count: size_t
+  - capacity: size_t
+  + push_back(value: T): void
+  + reserve(size: size_t): void
+  + size(): size_t
+  + clear(): void
+}
+
+Array ..> Buffer
+ForwardList ..> Buffer
+DoublyList ..> Buffer
+Queue ..> Buffer
+Stack ..> Buffer
+
+@enduml

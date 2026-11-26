@@ -1,0 +1,48 @@
+
+@startuml
+skinparam classAttributeIconSize 0
+title AVL-дерево
+
+class AVLTree {
+  - root: Node*
+  - height(p: Node*): int
+  - fix(p: Node*): void
+  - factor(p: Node*): int
+  - rotateLeft(p: Node*): Node*
+  - rotateRight(p: Node*): Node*
+  - balance(p: Node*): Node*
+  - insertNode(p: Node*, v: string, added: bool): Node*
+  - removeNode(p: Node*, v: string, removed: bool): Node*
+  - findMin(p: Node*): Node*
+  - removeMin(p: Node*): Node*
+  - clear(p: Node*): void
+  - collect(p: Node*, result: Buffer<string>): void
+  - inorder(p: Node*, out: ostream): void
+  - preorder(p: Node*, out: ostream): void
+  - postorder(p: Node*, out: ostream): void
+  - showNode(p: Node*, depth: int, out: ostream): void
+  + insert(value: string): bool
+  + remove(value: string): bool
+  + find(value: string): bool
+  + print(out: ostream): void
+  + printPreorder(out: ostream): void
+  + printPostorder(out: ostream): void
+  + show(out: ostream): void
+  + toArray(): Buffer<string>
+  + clear(): void
+}
+
+class "Buffer<T>" as Buffer {
+  - items: T*
+  - count: size_t
+  - capacity: size_t
+  + push_back(value: T): void
+  + reserve(size: size_t): void
+  + size(): size_t
+  + clear(): void
+}
+
+AVLTree ..> Buffer
+
+@enduml
+

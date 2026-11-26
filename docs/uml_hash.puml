@@ -1,0 +1,50 @@
+
+@startuml
+skinparam classAttributeIconSize 0
+title Хеш-структуры данных
+
+class HashTable {
+  - linearTable: Entry*
+  - doubleTable: Entry*
+  - capacity: int
+  - hash1(key: string): int
+  - hash2(key: string): int
+  + insertLinear(key: string, value: string): void
+  + findLinear(key: string, value: string): bool
+  + insertDouble(key: string, value: string): void
+  + findDouble(key: string, value: string): bool
+  + toArray(): Buffer<pair<string,string>>
+  + toArrayDouble(): Buffer<pair<string,string>>
+  + clear(): void
+}
+
+class StringSet {
+  - table: Slot*
+  - capacity: int
+  - count: int
+  - hashValue(value: string): int
+  - rehash(): void
+  + add(value: string): void
+  + remove(value: string): void
+  + contains(value: string): bool
+  + size(): int
+  + save(output: ostream): void
+  + toArray(): Buffer<string>
+  + clear(): void
+}
+
+class "Buffer<T>" as Buffer {
+  - items: T*
+  - count: size_t
+  - capacity: size_t
+  + push_back(value: T): void
+  + reserve(size: size_t): void
+  + size(): size_t
+  + clear(): void
+}
+
+HashTable ..> Buffer
+StringSet ..> Buffer
+
+@enduml
+
